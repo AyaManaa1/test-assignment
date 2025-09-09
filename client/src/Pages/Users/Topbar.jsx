@@ -21,6 +21,8 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
     ? `Create ${pathname.split("/")[1].slice(0, -1)}`
     : pathname.split("/")[1];
   const descriptionElementRef = useRef(null);
+  // Get user's time zone
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   ///////////////////////////////////////// STATES ///////////////////////////////////////////////////
   const [open, setOpen] = useState(false);
@@ -57,7 +59,10 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
       </div>
 
       <div className="flex justify-between items-center mb-5">
-        <h1 className="text-primary-blue text-[32px] capitalize font-light">{title}</h1>
+        <div className="flex items-center w-full mb-2">
+          <h1 className="text-primary-blue text-[32px] capitalize mr-4">{title}</h1>
+          <span className="text-xs text-gray-500">Time Zone: {timeZone}</span>
+        </div>
 
         {showEmployeeTopBar && (
           <div className="flex items-center gap-2">

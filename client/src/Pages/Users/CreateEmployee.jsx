@@ -38,6 +38,7 @@ const CreateUser = ({ open, setOpen, scroll }) => {
 
   //////////////////////////////////////// STATES /////////////////////////////////////
   const [employeeData, setEmployeeData] = useState(initialEmployeeState);
+  const[errors, setErrors] = useState({});
 
   //////////////////////////////////////// USE EFFECTS /////////////////////////////////////
 
@@ -45,10 +46,19 @@ const CreateUser = ({ open, setOpen, scroll }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const { firstName, lastName, username, password, phone, email } = employeeData
-    if (!firstName || !lastName || !username || !password || !phone  )
-      return alert("Make sure to provide all the fields")
+    const newErrors = {};
+    if(!firstName) newErrors.firstName = "First name is required";
+    if(!lastName) newErrors.lastName = "Last name is required";
+    if(!username) newErrors.username = "Username is required";
+    if(!password) newErrors.password = "Password is required";
+    if(!phone) newErrors.phone = "Phone number is required";
+    if(email && !/\S+@\S+\.\S+/.test(email)) newErrors.email = "Email is invalid";
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0)
+      return;
     dispatch(createEmployee(employeeData, setOpen));
     setEmployeeData(initialEmployeeState)
+    setErrors({});
   };
 
   const handleChange = (field, value) => {
@@ -94,6 +104,9 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     value={employeeData.firstName}
                     onChange={(e) => handleChange('firstName', e.target.value)}
                   />
+                  {errors.firstName && (
+                    <div className="text-red-500 text-xs mt-1">{errors.firstName}</div>
+                  )}
                 </td>
               </tr>
               <tr>
@@ -105,6 +118,9 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     value={employeeData.lastName}
                     onChange={(e) => handleChange('lastName', e.target.value)}
                   />
+                  {errors.lastName && (
+                    <div className="text-red-500 text-xs mt-1">{errors.lastName}</div>
+                  )}
                 </td>
               </tr>
               <tr>
@@ -116,6 +132,9 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     value={employeeData.username}
                     onChange={(e) => handleChange('username', e.target.value)}
                   />
+                  {errors.username && (
+                    <div className="text-red-500 text-xs mt-1">{errors.username}</div>
+                  )}
                 </td>
               </tr>
               <tr>
@@ -128,6 +147,9 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     value={employeeData.email}
                     onChange={(e) => handleChange('email', e.target.value)}
                   />
+                  {errors.email && (
+                    <div className="text-red-500 text-xs mt-1">{errors.email}</div>
+                  )}
                 </td>
               </tr>
               <tr>
@@ -140,6 +162,9 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     size="small"
                     fullWidth
                   />
+                  {errors.password && (
+                    <div className="text-red-500 text-xs mt-1">{errors.password}</div>
+                  )}
                 </td>
               </tr>
               <tr>
@@ -152,6 +177,9 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     onChange={(e) => handleChange("phone", e.target.value)}
                     fullWidth
                   />
+                  {errors.phone && (
+                    <div className="text-red-500 text-xs mt-1">{errors.phone}</div>
+                  )}
                 </td>
               </tr>
             </table>
